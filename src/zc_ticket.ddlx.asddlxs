@@ -1,0 +1,39 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Ticket',
+    typeNamePlural: 'Tickets',
+    title: { type: #STANDARD, value: 'Description' }
+  }
+}
+annotate view ZC_Ticket with
+{
+  @UI.facet: [
+    { id: 'idTicket', type: #IDENTIFICATION_REFERENCE, label: 'Ticket Details', position: 10 }
+  ]
+
+  @UI: { lineItem: [{ position: 10 }], identification: [{ position: 10 }] }
+  TicketId;
+
+  @UI: { lineItem: [{ position: 20 }], identification: [{ position: 20 }] }
+  Description;
+
+  @UI: { lineItem: [{ position: 30 }], identification: [{ position: 30 }] }
+  Status;
+
+  @UI: { lineItem: [{ position: 40 }], identification: [{ position: 40 }] }
+  EmpId;
+
+  @UI: { identification: [{ position: 50 }] }
+  ReqModul;
+
+  @UI: { identification: [{ position: 60 }] }
+  ReqTech;
+
+  @UI: { identification: [{ position: 70 }] }
+  ReqProc;
+
+  @UI.lineItem: [{ position: 10, type: #FOR_ACTION, dataAction: 'suggestEmployee', label: 'Mitarbeiter vorschlagen' }]
+  @UI.identification: [{ position: 10, type: #FOR_ACTION, dataAction: 'suggestEmployee', label: 'Mitarbeiter vorschlagen' }]
+  TicketId;
+}

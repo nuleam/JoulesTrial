@@ -1,0 +1,5 @@
+@EndUserText.label: 'Skill Management Service'
+define service ZUI_SKILL_MGMT {
+  expose ZC_Employee as Employee;
+  expose ZC_Ticket as Ticket;
+}

@@ -1,0 +1,18 @@
+managed implementation in class zbp_i_ticket unique;
+strict ( 2 );
+
+define behavior for ZI_Ticket
+persistent table zticket_skills
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly, numbering : managed ) TicketId;
+
+  validation validateActiveTicket on save { create; update; field Status, EmpId; }
+
+  action suggestEmployee result [1] $self;
+}

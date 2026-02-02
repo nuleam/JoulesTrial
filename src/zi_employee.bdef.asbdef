@@ -1,0 +1,14 @@
+managed implementation in class zbp_i_employee unique;
+strict ( 2 );
+
+define behavior for ZI_Employee
+persistent table zemp_skills
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly, numbering : managed ) EmpId;
+}
